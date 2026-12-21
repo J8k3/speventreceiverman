@@ -68,7 +68,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.SharePoint, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
-      <HintPath>\Solution Items\SP2010\Microsoft.SharePoint.dll</HintPath>
+      <HintPath>Solution Items\SP2010\Microsoft.SharePoint.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <!--<Reference Include="Microsoft.SharePoint, Version=12.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
