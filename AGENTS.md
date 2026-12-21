@@ -6,7 +6,7 @@ SharePoint Event Receiver Manager: a Windows Forms tool for viewing, adding, and
 
 - `SPEventReceiverManager.sln` and `SPEventReceiverManager.csproj`: an old-style (non-SDK) project targeting .NET Framework 3.5.
 - `spevthkman.cs` is the main form; `AddDialog` and `CopyDialog` are the dialogs; `EventHook`, `EventReceiverFilter`, `SiteItem`, `SecurableObjectItem`, and `ParentType` model what is shown; `GAC.cs` registers assemblies in the GAC; `AutoUpdater/` checks `Version.xml` for updates.
-- `Solution Items/SP2007` and `Solution Items/SP2010`: the SharePoint reference assemblies the project compiles against. The project references the SP2010 `Microsoft.SharePoint.dll`; the SP2007 reference is commented out. The SP2010 `HintPath` starts with a backslash (`\Solution Items\SP2010\...`), which Windows reads from the root of the current drive, not from this repo; if the reference does not resolve, that is why.
+- `Solution Items/SP2007` and `Solution Items/SP2010`: the SharePoint reference assemblies the project compiles against. The project references the SP2010 `Microsoft.SharePoint.dll`; the SP2007 reference is commented out. Both resolve relative to the project (`Solution Items\SP2010\...`). MSBuild also finds the SP2010 DLL through its `Content` item, which it searches before `HintPath`, so a broken HintPath would not show up in a build; check it with `-p:AssemblySearchPath_UseCandidateAssemblyFiles=false`.
 - The SharePoint DLLs in `Solution Items` stay in this public repo by the owner's decision (2026-12-20). Don't remove them or flag them again.
 
 ## Build and test
